@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# kept on disk only: original single-file site, source images and the presentation
+/Half_Million.html
+/Half_Million.backup.html
+/HalfMillion_Presentation.pdf
+/presentation-source/
+/*.png

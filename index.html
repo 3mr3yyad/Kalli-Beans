@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Half Million: From Bean to Cup</title>
+    <meta
+      name="claude:search"
+      content="A Half Million coffee website where scrolling pours beans from a roaster into espresso. Visitors browse coffee beans, drinks, salads and desserts, search them and add items to a bag."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="#home">½M</a>
+      <div id="links">
+        <a href="#home">HOME</a><a href="#beans">BEANS</a><a href="#drinks">DRINKS</a><a href="#food">FOOD</a
+        ><a href="#about">ABOUT</a>
+      </div>
+      <div>
+        <button id="find">Search</button><button id="acct">Account</button
+        ><button id="cart">Bag (<span id="n">0</span>)</button
+        ><button id="burger" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <section id="home">
+      <div class="copy">
+        <div class="lab">01 / Half Million Roastery</div>
+        <h1>From<br />bean to cup</h1>
+        <p class="sub">Specialty coffee experience</p>
+        <p style="margin-top: 10px">Roasted for every brewing method, at prices made for everyone.</p>
+        <a class="cta" href="#beans">EXPLORE OUR BEANS ↗</a>
+      </div>
+      <div id="mach"><img src="images/grinder.webp" alt="Coffee grinder hopper full of roasted beans" /></div>
+    </section>
+    <section id="beans">
+      <div class="lab"><span>02 / Coffee beans collection</span></div>
+      <div class="bags"></div>
+      <div class="sl" aria-label="Coffee beans slider">
+        <button data-s="-1" aria-label="Previous bean">‹</button><i class="on"></i><i></i><i></i><i></i
+        ><button data-s="1" aria-label="Next bean">›</button>
+      </div>
+    </section>
+    <section id="drinks">
+      <div class="lab">03 / Drinks</div>
+      <svg id="word" viewBox="0 0 1000 270" role="img" aria-label="Drinks">
+        <defs>
+          <clipPath id="cl">
+            <text x="0" y="255" textLength="1000" lengthAdjust="spacingAndGlyphs">DRINKS</text>
+          </clipPath>
+          <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6e3413" />
+            <stop offset=".25" stop-color="#3f1907" />
+            <stop offset="1" stop-color="#160702" />
+          </linearGradient>
+          <linearGradient id="crg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e6b37a" />
+            <stop offset=".55" stop-color="#c27c3e" />
+            <stop offset="1" stop-color="#7a3a14" />
+          </linearGradient>
+          <filter id="foam" x="0" y="0" width="1" height="1">
+            <feTurbulence type="fractalNoise" baseFrequency=".09 .45" numOctaves="2" seed="4" result="n" />
+            <feColorMatrix in="n" values="0 0 0 0 .32 0 0 0 0 .14 0 0 0 0 .04 0 0 0 1.4 -.55" result="s" />
+            <feComposite in="s" in2="SourceGraphic" operator="in" result="sp" />
+            <feMerge>
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="sp" />
+            </feMerge>
+          </filter>
+        </defs>
+        <text x="0" y="255" textLength="1000" lengthAdjust="spacingAndGlyphs" style="fill: var(--bg)">
+          DRINKS
+        </text>
+        <g clip-path="url(#cl)">
+          <path id="liq" fill="url(#cof)" />
+          <path id="crema" fill="url(#crg)" filter="url(#foam)" />
+          <path id="mns" fill="none" stroke="#fbe3c2" stroke-opacity=".7" stroke-width="2" />
+        </g>
+        <text
+          x="0"
+          y="255"
+          textLength="1000"
+          lengthAdjust="spacingAndGlyphs"
+          fill="none"
+          stroke="#17100c"
+          stroke-width="2"
+        >
+          DRINKS
+        </text>
+      </svg>
+      <div class="tabs"><a href="#hot">Hot drinks</a><a href="#iced">Iced drinks</a></div>
+      <div class="drinks">
+        <article class="drink" id="hot">
+          <header class="gh">
+            <h3>Hot drinks</h3>
+            <span>03/01</span><button data-r="-1" aria-label="Previous Hot drinks">‹</button
+            ><button data-r="1" aria-label="Next Hot drinks">›</button>
+          </header>
+          <div class="shot"><img src="images/drinks/hot-drinks.webp" alt="Half Million hot drinks" /></div>
+          <button class="add xp" data-m="hot">Explore ↗</button>
+        </article>
+        <article class="drink" id="iced">
+          <header class="gh">
+            <h3>Iced drinks</h3>
+            <span>03/02</span><button data-r="-1" aria-label="Previous Iced drinks">‹</button
+            ><button data-r="1" aria-label="Next Iced drinks">›</button>
+          </header>
+          <div class="shot"><img src="images/drinks/iced-drinks.webp" alt="Half Million iced drinks" /></div>
+          <button class="add xp" data-m="iced">Explore ↗</button>
+        </article>
+      </div>
+    </section>
+    <div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="mh">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="sar" viewBox="0 0 100 112">
+          <g fill="currentColor">
+            <path d="M24 6h11v78l-11 8z" />
+            <path d="M53 0h11v86l-11 8z" />
+            <path d="M4 50l90-19v11L4 61z" />
+            <path d="M4 74l90-19v11L4 85z" />
+            <path d="M62 100l32-7v11l-32 7z" />
+          </g>
+        </symbol>
+      </svg>
+      <div class="mbar">
+        <button id="mback">← Back</button><b>½M</b><button id="mcart">Bag (<span id="mn">0</span>)</button>
+      </div>
+      <div class="mwrap">
+        <div class="lab">
+          <span id="ml">03 / Drinks</span><button id="mswap" class="add" data-m="iced">Iced drinks ↗</button>
+        </div>
+        <h2 id="mh">Drinks</h2>
+        <div class="mgrid" data-m="hot"></div>
+        <div class="mgrid" data-m="iced"></div>
+        <p class="mnote">Prices in Saudi riyals.</p>
+      </div>
+    </div>
+
+    <section id="food">
+      <div class="lab">04 / Side dishes</div>
+      <svg id="splash" viewBox="0 0 1000 177" role="img" aria-label="Side dishes">
+        <defs>
+          <clipPath id="cl2">
+            <text x="0" y="167" textLength="1000" lengthAdjust="spacingAndGlyphs">SIDE DISHES</text>
+          </clipPath>
+        </defs>
+        <text x="0" y="167" textLength="1000" lengthAdjust="spacingAndGlyphs" style="fill: var(--bg)">
+          SIDE DISHES
+        </text>
+        <g clip-path="url(#cl2)">
+          <path id="liq2" fill="url(#cof)" />
+          <path id="crema2" fill="url(#crg)" filter="url(#foam)" />
+          <path id="mns2" fill="none" stroke="#fbe3c2" stroke-opacity=".7" stroke-width="2" />
+        </g>
+        <text
+          x="0"
+          y="167"
+          textLength="1000"
+          lengthAdjust="spacingAndGlyphs"
+          fill="none"
+          stroke="#17100c"
+          stroke-width="2"
+        >
+          SIDE DISHES
+        </text>
+      </svg>
+      <div class="food">
+        <div class="group">
+          <header class="gh">
+            <h3>Salads</h3>
+            <span>04/01</span><button data-r="-1" aria-label="Previous salads">‹</button
+            ><button data-r="1" aria-label="Next salads">›</button>
+          </header>
+          <div class="rail s"></div>
+        </div>
+        <div class="group">
+          <header class="gh">
+            <h3>Desserts</h3>
+            <span>04/02</span><button data-r="-1" aria-label="Previous Desserts">‹</button
+            ><button data-r="1" aria-label="Next Desserts">›</button>
+          </header>
+          <div class="rail d"></div>
+        </div>
+      </div>
+    </section>
+    <footer id="about">
+      <h2>Half Million</h2>
+      <p>
+        A Saudi roastery and coffee brand founded in 2018, with its first branch on Tahlia Street, Riyadh.
+        Beans are nitrogen packed to protect flavor.
+      </p>
+    </footer>
+    <dialog id="dlg">
+      <div id="body"></div>
+      <form method="dialog"><button class="cta">Close</button></form>
+    </dialog>
+  </body>
+</html>
