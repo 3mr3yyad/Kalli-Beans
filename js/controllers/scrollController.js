@@ -29,12 +29,17 @@ function draw() {
   visible = pour(y, stream, sideStream, flowTime);
 
   $$('.rail').forEach((r) => {
-    const railTop = r.getBoundingClientRect().top + y,
-      b = Math.min(railTop - H * 0.42, maxScroll),
-      a = Math.min(railTop - H * 0.95, b - H * 0.35),
-      p = still ? 1 : clamp01((y - a) / (b - a));
-    r.querySelectorAll('figure').forEach((f, i) => rain(f, clamp01(p * 1.36 - i * 0.18)));
+    // starts once the row is on screen, then plays on its own clock
+    if (!r._t && r.getBoundingClientRect().top < H * 0.8) r._t = performance.now();
+    rainRail(r, performance.now());
   });
+}
+
+const RAIN_MS = 2600;
+function rainRail(r, now) {
+  const p = still ? 1 : r._t ? clamp01((now - r._t) / RAIN_MS) : 0;
+  r._done = p >= 1;
+  r.querySelectorAll('figure').forEach((f, i) => rain(f, clamp01(p * 1.36 - i * 0.18)));
 }
 
 const layout = () => {
@@ -49,6 +54,7 @@ function tick(now) {
     flowTime += Math.min(now - lastFrame, 50) / 1000;
     visible = pour(scrollY, stream, sideStream, flowTime);
   }
+  $$('.rail').forEach((r) => r._t && !r._done && rainRail(r, now));
   lastFrame = now;
 }
 

@@ -7,7 +7,7 @@ const SALAD_PIECES = {
 };
 // desserts: 3 whole pieces, each reveals its own part of the photo; r = [left,top,right,bottom] of that piece in the photo, base = where the empty plate band starts
 const DESSERT_PIECES = {
-  'Half M Brownies': {
+  'Kalli Brownies': {
     img: 'brownie',
     base: 0.8,
     r: [
@@ -16,7 +16,7 @@ const DESSERT_PIECES = {
       [0.27, 0.05, 0.75, 0.62],
     ],
   },
-  'Half M Caramel Bites': {
+  'Kalli Caramel Bites': {
     img: 'caramel-bite',
     base: 0.82,
     r: [
@@ -25,7 +25,7 @@ const DESSERT_PIECES = {
       [0.28, 0, 0.66, 0.6],
     ],
   },
-  'Half M Cookies': {
+  'Kalli Cookies': {
     img: 'cookie',
     base: 0.88,
     r: [
