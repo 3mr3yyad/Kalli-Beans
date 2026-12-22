@@ -35,7 +35,7 @@ function draw() {
   });
 }
 
-const RAIN_MS = 2600;
+const RAIN_MS = 1600;
 function rainRail(r, now) {
   const p = still ? 1 : r._t ? clamp01((now - r._t) / RAIN_MS) : 0;
   r._done = p >= 1;
