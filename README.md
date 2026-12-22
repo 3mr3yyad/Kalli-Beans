@@ -1,6 +1,6 @@
-# Half Million
+# Kalli Beans
 
-Website for Half Million, a Saudi coffee roastery. Scrolling pours beans from the grinder into espresso.
+Website for Kalli Beans, an Egyptian coffee roastery. Scrolling pours beans from the grinder into espresso.
 Visitors can browse beans, drinks, salads and desserts, search them and add items to a bag.
 
 Plain HTML, CSS and JavaScript modules: no framework, no build step, no dependencies.

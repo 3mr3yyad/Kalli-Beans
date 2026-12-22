@@ -1,12 +1,12 @@
 import { $ } from '../utils.js';
 import { BEANS, DRINKS, SALADS, DESSERTS } from '../models/catalog.js';
 
-const RIYAL = '<svg class="sar" role="img" aria-label="Saudi riyals"><use href="#sar"/></svg>';
+const EGP = '<abbr class="cur" title="Egyptian pounds">EGP</abbr>';
 
 const beanCard = (b) =>
   `<article class="bag"><img src="${b.image}" alt="${b.name} coffee bag" width="347" height="365"><b>${b.name}</b><small>${b.origin}</small><button class="add" data-p="${b.name}">Shop now ↗</button></article>`;
 
-const price = (p) => `<b class="pr">${p} ${RIYAL}</b>`;
+const price = (p) => `<b class="pr">${p} ${EGP}</b>`;
 
 const option = (group, value, label, i) =>
   `<label><input type="radio" name="${group}" value="${value}"${i ? '' : ' checked'}><span>${label}</span></label>`;
@@ -19,7 +19,7 @@ const drinkCard = (d) => {
     title = `<h4>${d.name}</h4>`;
   if (d.sizes) {
     const sizes = d.sizes.map((s, i) =>
-      option('es', s.name, `${s.name}<small>${s.price} ${RIYAL}</small>`, i),
+      option('es', s.name, `${s.name}<small>${s.price} ${EGP}</small>`, i),
     );
     return `<article class="mi">${img}${title}<fieldset class="fl es"><legend>Pick a size</legend>${sizes.join('')}</fieldset>${addButton(d)}</article>`;
   }

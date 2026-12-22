@@ -23,12 +23,12 @@ export const showBag = (items) =>
 
 export const showAccount = () =>
   showDialog(
-    '<h2>Account</h2><p>Sign-in needs Half Million’s customer system, which is not connected yet.</p>',
+    '<h2>Account</h2><p>Sign-in needs Kalli Beans’s customer system, which is not connected yet.</p>',
   );
 
 export const showBean = (bean) =>
   showDialog(
-    `<div class="pd"><img src="${bean.image}" alt="${bean.name} coffee bag"><div><small>${bean.origin}</small><h2>${bean.name}</h2><p>Single origin, roasted by Half Million.</p><p class="lb" id="szl">Size</p><div class="sz" role="radiogroup" aria-labelledby="szl">${BEAN_SIZES.map((v) => `<label><input type="radio" name="sz" value="${v}"${v == DEFAULT_BEAN_SIZE ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div><p class="lb">Bags</p><div class="qty"><button data-q="-1" aria-label="One bag less">−</button><output id="qn" aria-live="polite">1</output><button data-q="1" aria-label="One bag more">+</button></div><button class="cta" id="addp" data-nm="${bean.name}">Add to bag</button></div></div>`,
+    `<div class="pd"><img src="${bean.image}" alt="${bean.name} coffee bag"><div><small>${bean.origin}</small><h2>${bean.name}</h2><p>Single origin, roasted by Kalli Beans.</p><p class="lb" id="szl">Size</p><div class="sz" role="radiogroup" aria-labelledby="szl">${BEAN_SIZES.map((v) => `<label><input type="radio" name="sz" value="${v}"${v == DEFAULT_BEAN_SIZE ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div><p class="lb">Bags</p><div class="qty"><button data-q="-1" aria-label="One bag less">−</button><output id="qn" aria-live="polite">1</output><button data-q="1" aria-label="One bag more">+</button></div><button class="cta" id="addp" data-nm="${bean.name}">Add to bag</button></div></div>`,
   );
 
 export const selectedSize = () => $('.sz input:checked').value;

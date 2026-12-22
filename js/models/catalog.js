@@ -8,7 +8,7 @@ export const BEANS = [
   { name: 'Banco Gotiti', origin: 'Ethiopian / Whole beans', image: 'images/beans/banco-gotiti.webp' },
 ];
 
-// prices in Saudi riyals
+// prices in Egyptian pounds
 export const DRINKS = {
   hot: [
     {

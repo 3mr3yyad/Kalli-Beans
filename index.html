@@ -3,21 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Half Million: From Bean to Cup</title>
+    <title>Kalli Beans: From Bean to Cup</title>
     <meta
       name="claude:search"
-      content="A Half Million coffee website where scrolling pours beans from a roaster into espresso. Visitors browse coffee beans, drinks, salads and desserts, search them and add items to a bag."
+      content="A Kalli Beans coffee website where scrolling pours beans from a roaster into espresso. Visitors browse coffee beans, drinks, salads and desserts, search them and add items to a bag."
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
     <link href="css/style.css" rel="stylesheet" />
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <nav>
-      <a class="logo" href="#home">½M</a>
+      <a class="logo" href="#home"><img src="images/logo.svg" alt="Kalli Beans" /></a>
       <div id="links">
         <a href="#home">HOME</a><a href="#beans">BEANS</a><a href="#drinks">DRINKS</a><a href="#food">FOOD</a
         ><a href="#about">ABOUT</a>
@@ -31,7 +32,7 @@
     <canvas id="cv" aria-hidden="true"></canvas>
     <section id="home">
       <div class="copy">
-        <div class="lab">01 / Half Million Roastery</div>
+        <div class="lab">01 / Kalli Beans Roastery</div>
         <h1>From<br />bean to cup</h1>
         <p class="sub">Specialty coffee experience</p>
         <p style="margin-top: 10px">Roasted for every brewing method, at prices made for everyone.</p>
@@ -102,7 +103,7 @@
             <span>03/01</span><button data-r="-1" aria-label="Previous Hot drinks">‹</button
             ><button data-r="1" aria-label="Next Hot drinks">›</button>
           </header>
-          <div class="shot"><img src="images/drinks/hot-drinks.webp" alt="Half Million hot drinks" /></div>
+          <div class="shot"><img src="images/drinks/hot-drinks.webp" alt="Kalli Beans hot drinks" /></div>
           <button class="add xp" data-m="hot">Explore ↗</button>
         </article>
         <article class="drink" id="iced">
@@ -111,25 +112,14 @@
             <span>03/02</span><button data-r="-1" aria-label="Previous Iced drinks">‹</button
             ><button data-r="1" aria-label="Next Iced drinks">›</button>
           </header>
-          <div class="shot"><img src="images/drinks/iced-drinks.webp" alt="Half Million iced drinks" /></div>
+          <div class="shot"><img src="images/drinks/iced-drinks.webp" alt="Kalli Beans iced drinks" /></div>
           <button class="add xp" data-m="iced">Explore ↗</button>
         </article>
       </div>
     </section>
     <div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="mh">
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <symbol id="sar" viewBox="0 0 100 112">
-          <g fill="currentColor">
-            <path d="M24 6h11v78l-11 8z" />
-            <path d="M53 0h11v86l-11 8z" />
-            <path d="M4 50l90-19v11L4 61z" />
-            <path d="M4 74l90-19v11L4 85z" />
-            <path d="M62 100l32-7v11l-32 7z" />
-          </g>
-        </symbol>
-      </svg>
       <div class="mbar">
-        <button id="mback">← Back</button><b>½M</b><button id="mcart">Bag (<span id="mn">0</span>)</button>
+        <button id="mback">← Back</button><b><img src="images/logo.svg" alt="Kalli Beans" /></b><button id="mcart">Bag (<span id="mn">0</span>)</button>
       </div>
       <div class="mwrap">
         <div class="lab">
@@ -138,7 +128,7 @@
         <h2 id="mh">Drinks</h2>
         <div class="mgrid" data-m="hot"></div>
         <div class="mgrid" data-m="iced"></div>
-        <p class="mnote">Prices in Saudi riyals.</p>
+        <p class="mnote">Prices in Egyptian pounds.</p>
       </div>
     </div>
 
@@ -190,9 +180,9 @@
       </div>
     </section>
     <footer id="about">
-      <h2>Half Million</h2>
+      <h2>Kalli Beans</h2>
       <p>
-        A Saudi roastery and coffee brand founded in 2018, with its first branch on Tahlia Street, Riyadh.
+        An Egyptian roastery and coffee brand founded in 2018, with its first branch on Beshbeshi Street, New Damietta.
         Beans are nitrogen packed to protect flavor.
       </p>
     </footer>

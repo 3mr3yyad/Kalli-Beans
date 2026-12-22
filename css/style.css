@@ -60,8 +60,10 @@ nav {
   padding: 8px 6vw;
   font-weight: 700;
 }
-.logo {
-  font-size: 30px;
+.logo img,
+.mbar b img {
+  height: 36px;
+  display: block;  margin: 0 auto;
 }
 #links {
   display: flex;
@@ -401,9 +403,6 @@ dialog::backdrop {
   min-height: 44px;
   padding: 0 6px;
 }
-.mi .fl span .sar {
-  vertical-align: -2px;
-}
 .fl.es {
   flex-wrap: nowrap;
 }
@@ -494,10 +493,9 @@ dialog::backdrop {
   align-items: center;
   gap: 4px;
 }
-.sar {
-  width: 0.82em;
-  height: 0.92em;
-  display: inline-block;
+.cur {
+  font-size: 0.75em;
+  text-decoration: none;
 }
 .pp {
   display: flex;
